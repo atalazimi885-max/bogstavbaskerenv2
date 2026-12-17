@@ -1,0 +1,163 @@
+/* status.css: spillerpaneler, timere, pips, offline-banner og korte beskeder */
+
+/* ---------- Spillerpanel ---------- */
+.spillerpanel {
+  width: 100%;
+  max-width: 270px;
+  padding: 18px 20px;
+  border: 3px solid var(--kant);
+  background: var(--panel);
+  opacity: 0.85;
+}
+
+.spillerpanel.spiller1 {
+  border-color: var(--cyan);
+}
+
+.spillerpanel.spiller2 {
+  border-color: var(--pink);
+}
+
+/* den, der har turen, lyser */
+.spillerpanel.aktiv {
+  opacity: 1;
+}
+
+.spillerpanel.aktiv.spiller1 {
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
+}
+
+.spillerpanel.aktiv.spiller2 {
+  box-shadow: 0 0 18px rgba(255, 46, 151, 0.5);
+}
+
+/* offline: rød */
+.spillerpanel.offline {
+  border-color: var(--roed);
+  box-shadow: 0 0 18px rgba(255, 77, 77, 0.5);
+  opacity: 1;
+}
+
+.panel-nummer {
+  margin: 0;
+}
+
+.spiller1 .panel-nummer {
+  color: var(--cyan);
+}
+
+.spiller2 .panel-nummer {
+  color: var(--pink);
+}
+
+.panel-navn {
+  margin: 8px 0;
+  color: #fff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.panel-tekst {
+  margin: 0;
+  color: var(--dim);
+  font-size: 24px;
+}
+
+.panel-tekst.tur {
+  color: var(--gul);
+}
+
+.offline .panel-tekst {
+  color: var(--roed);
+}
+
+.panel-lille {
+  margin: 4px 0 0;
+  color: var(--dim);
+}
+
+/* ---------- Timer ---------- */
+.timer {
+  margin: 10px 0 4px;
+}
+
+.timer-tal {
+  margin: 0 0 8px;
+  color: var(--gul);
+  font-size: 26px;
+}
+
+.timer-bar {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.timer-fyld {
+  width: 100%;
+  height: 100%;
+  background: var(--gul);
+}
+
+.timer-tekst {
+  margin: 6px 0 0;
+  color: var(--dim);
+  font-size: 18px;
+}
+
+.offline .timer-tal {
+  color: var(--roed);
+}
+
+.offline .timer-fyld {
+  background: var(--roed);
+}
+
+/* ---------- Pips: brugte gæt ---------- */
+.pips {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.pip {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--graa);
+}
+
+.spiller1 .pip.brugt {
+  border-color: var(--cyan);
+  background: var(--cyan);
+}
+
+.spiller2 .pip.brugt {
+  border-color: var(--pink);
+  background: var(--pink);
+}
+
+/* ---------- Offline-banner ---------- */
+.banner-offline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 12px 20px;
+  border: 3px solid var(--roed);
+  background: rgba(255, 77, 77, 0.15);
+  color: #fff;
+}
+
+/* ---------- Kort besked (fx "ORDET FINDES IKKE") ---------- */
+.besked {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  padding: 14px 22px;
+  background: var(--pink);
+  color: #fff;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
+}

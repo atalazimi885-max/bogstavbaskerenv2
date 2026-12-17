@@ -1,0 +1,95 @@
+/* tastatur.css: skærmtastaturet og farveforklaringen under det */
+
+.tastatur {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.tast-raekke {
+  display: flex;
+  gap: 6px;
+}
+
+.tast {
+  min-width: 46px;
+  height: 52px;
+  padding: 0 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.tast:hover {
+  filter: brightness(1.3);
+}
+
+.tast:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ENTER og SLET */
+.tast-bred {
+  min-width: 76px;
+  font-size: 9px;
+}
+
+.tast.groen {
+  background: var(--groen);
+  color: var(--bg);
+}
+
+.tast.gul {
+  background: var(--gul);
+  color: var(--bg);
+}
+
+.tast.graa {
+  background: var(--graa);
+  color: var(--dim);
+}
+
+/* Farveforklaring */
+.tast-forklaring {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 12px;
+  color: var(--dim);
+}
+
+.tast-forklaring span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Smal skærm: mindre taster */
+@media (max-width: 600px) {
+  .tast-raekke {
+    gap: 4px;
+  }
+
+  .tast {
+    min-width: 28px;
+    height: 44px;
+    padding: 0 4px;
+    font-size: 10px;
+  }
+
+  .tast-bred {
+    min-width: 48px;
+    font-size: 7px;
+  }
+
+  .tast-forklaring {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

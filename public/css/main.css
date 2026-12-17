@@ -1,0 +1,233 @@
+/* main.css: fonte, farver og fælles klasser. Importerer alle de andre CSS-filer */
+
+/* Fonte fra Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+/* En fil pr. del af siden */
+@import url('lobby.css');
+@import url('braet.css');
+@import url('tastatur.css');
+@import url('status.css');
+@import url('sejr.css');
+
+/* Farver og fonte: kun her */
+:root {
+  --bg: #0a0a1f;
+  --panel: rgba(10, 10, 31, 0.9);
+  --cyan: #00e5ff;
+  --pink: #ff2e97;
+  --gul: #ffd400;
+  --groen: #3dff8b;
+  --graa: #4a4a6a;
+  --kant: rgba(255, 255, 255, 0.2);
+  --dim: #9a9ab8;
+  --roed: #ff4d4d;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-tekst: 'VT323', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg);
+  background-image: url('../img/background.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #f5f4ee;
+  font-family: var(--font-tekst);
+  font-size: 20px;
+}
+
+/* Scanlines: tynde mørke streger hen over hele siden */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.25) 0px,
+    rgba(0, 0, 0, 0.25) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* hidden skal altid skjule, også hvis en klasse sætter display */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Fælles klasser ---------- */
+
+/* Stor overskrift med neon-skygge */
+.titel {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(24px, 5vw, 38px);
+  line-height: 1.2;
+  text-shadow: 3px 3px var(--pink), -3px -2px var(--cyan);
+}
+
+/* Gul linje under titlen */
+.undertitel {
+  margin: 0;
+  color: var(--gul);
+  font-size: 26px;
+  text-align: center;
+}
+
+/* Små farvede firkanter i farveforklaringerne */
+.farveboks {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.farveboks.groen {
+  background: var(--groen);
+}
+
+.farveboks.gul {
+  background: var(--gul);
+}
+
+.farveboks.graa {
+  background: var(--graa);
+}
+
+/* Lille tekst med pixelfont */
+.pixel {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Tekstfelt */
+.felt {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--cyan);
+  border-radius: 0;
+  background: var(--panel);
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+}
+
+.felt::placeholder {
+  color: var(--dim);
+  opacity: 1;
+}
+
+/* Knapper */
+.knap {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--pink);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--pink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.knap:hover {
+  filter: brightness(1.2);
+}
+
+/* Trykket ned: knappen rykker ned over sin skygge */
+.knap:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.knap-gul {
+  border-color: var(--gul);
+  background: var(--gul);
+  color: var(--bg);
+}
+
+/* Cyan kant og tekst, mørk baggrund (som FORLAD RUM) */
+.knap-cyan {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.knap-roed {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: #fff;
+}
+
+.knap-lille {
+  width: auto;
+  min-height: 0;
+  padding: 6px 10px;
+  font-size: 8px;
+}
+
+/* 1UP / 2UP øverst i hjørnerne */
+.top-linje {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.top-linje .spiller1 {
+  color: var(--cyan);
+}
+
+.top-linje .spiller2 {
+  color: var(--pink);
+}
+
+.top-linje .midt {
+  color: var(--gul);
+}
+
+/* Neon-glød rundt om en boks */
+.gloed-pink {
+  box-shadow: 0 0 16px rgba(255, 46, 151, 0.5);
+}
+
+.gloed-cyan {
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.4);
+}
+
+/* Små ikoner (svg-billeder) */
+.ikon {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+/* Skjult for øjet, men læses af skærmlæsere */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

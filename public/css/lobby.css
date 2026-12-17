@@ -1,0 +1,145 @@
+/* lobby.css: forsiden, hvor man opretter eller joiner et rum */
+
+.lobby {
+  width: min(760px, calc(100% - 32px));
+  padding: 24px 0;
+}
+
+.lobby-top {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.lobby-top .titel {
+  margin: 10px 0;
+}
+
+.lobby-indhold {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Venstre side: navn, rumkode og knapper */
+.rum-knapper {
+  display: grid;
+  gap: 10px;
+}
+
+.rumkode-felt {
+  text-align: center;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.eller {
+  margin: 0;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* Fejlbesked fra serveren */
+.lobby-fejl {
+  min-height: 16px;
+  margin: 0;
+  color: var(--pink);
+  text-align: center;
+}
+
+/* Højre side: sådan spiller du */
+.regler {
+  padding: 16px;
+  border: 2px solid var(--pink);
+  background: var(--panel);
+}
+
+.regler h2 {
+  margin: 0 0 14px;
+  color: var(--gul);
+  font-size: 12px;
+}
+
+.regler ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.regler li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: start;
+  gap: 10px;
+}
+
+.regel-nummer {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  background: var(--gul);
+  color: var(--bg);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+}
+
+.regler li p {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.regler small {
+  display: block;
+  color: var(--dim);
+}
+
+/* Forklaring af farverne */
+.farveforklaring {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--kant);
+}
+
+.farveforklaring span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 7px;
+}
+
+/* Besked nederst: rumkode og venter på spiller 2 */
+.venter-besked {
+  width: fit-content;
+  max-width: 100%;
+  margin: 24px auto 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--graa);
+  color: var(--dim);
+  text-align: center;
+}
+
+.venter-besked strong {
+  color: var(--gul);
+}
+
+/* Mobil: alt under hinanden */
+@media (max-width: 600px) {
+  body {
+    display: block;
+  }
+
+  .lobby {
+    margin: 0 auto;
+  }
+
+  .lobby-indhold {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
