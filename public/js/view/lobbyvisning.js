@@ -33,7 +33,7 @@ export function visLobby(app, naarOpret, naarJoin) {
         <section class="regler gloed-pink" aria-labelledby="regler-titel">
           <h2 id="regler-titel" class="pixel">SÅDAN SPILLER DU</h2>
           <ol>
-            <li><span class="regel-nummer">1</span><p>Samme skjulte ord til jer begge <small>(7-10 bogstaver)</small></p></li>
+            <li><span class="regel-nummer">1</span><p>Samme skjulte ord til jer begge <small>(5 bogstaver, på engelsk)</small></p></li>
             <li><span class="regel-nummer">2</span><p>Gæt på skift: 4 gæt hver</p></li>
             <li><span class="regel-nummer">3</span><p>Alle ser alle gæt i realtid</p></li>
             <li><span class="regel-nummer">4</span><p>Første der rammer ordet vinder</p></li>

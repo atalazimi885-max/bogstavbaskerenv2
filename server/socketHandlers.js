@@ -93,6 +93,26 @@ function opsaetSocketHandlers(io) {
       sendStatus(rum);
     });
 
+    // Klient -> server: rematch (ingen data)
+    socket.on('rematch', function () {
+      const rum = rumstyring.findRum(socket.data.rumkode);
+      if (rum === null) {
+        socket.emit('fejl', 'DU ER IKKE I ET RUM');
+        return;
+      }
+      const fejl = spilregler.oenskRematch(rum, socket.data.nummer);
+      if (fejl !== null) {
+        socket.emit('fejl', fejl);
+        return;
+      }
+      sendStatus(rum);
+    });
+
+    // Klient -> server: forladRum (ingen data). Modstanderen ser, at man er gået.
+    socket.on('forladRum', function () {
+      forladGammeltRum(socket);
+    });
+
     // Forbindelsen er væk
     socket.on('disconnect', function () {
       forladGammeltRum(socket);

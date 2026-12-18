@@ -16,6 +16,14 @@ export function sendGaet(ord) {
   socket.emit('gaet', ord);
 }
 
+export function sendRematch() {
+  socket.emit('rematch');
+}
+
+export function sendForladRum() {
+  socket.emit('forladRum');
+}
+
 // ---------- Server -> klient ----------
 
 // funktion(rumkode, spillernummer)

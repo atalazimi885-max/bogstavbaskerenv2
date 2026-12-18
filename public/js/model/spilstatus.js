@@ -76,7 +76,7 @@ export function tastFarver() {
 }
 
 // ---------- Falsk status til test ----------
-// Åbn localhost:3000/#spil for at se spilskærmen uden at spille (ordet er "kitchen")
+// Åbn localhost:3000/#spil for at se spilskærmen uden at spille (ordet er "lemon")
 export const falskStatus = {
   rumkode: 'K7QD',
   status: 'spiller',
@@ -84,14 +84,16 @@ export const falskStatus = {
     { navn: 'SPILLER 1', nummer: 1, online: true },
     { navn: 'OLIVER', nummer: 2, online: true }
   ],
-  antalBogstaver: 7,
+  antalBogstaver: 5,
   gaet: [
-    { spiller: 1, ord: 'chicken', farver: ['graa', 'gul', 'gul', 'groen', 'gul', 'groen', 'groen'] },
-    { spiller: 2, ord: 'station', farver: ['graa', 'gul', 'graa', 'graa', 'gul', 'graa', 'groen'] },
-    { spiller: 1, ord: 'chatted', farver: ['gul', 'gul', 'graa', 'gul', 'graa', 'groen', 'graa'] }
+    { spiller: 1, ord: 'house', farver: ['graa', 'gul', 'graa', 'graa', 'gul'] },
+    { spiller: 2, ord: 'metal', farver: ['gul', 'groen', 'graa', 'graa', 'gul'] },
+    { spiller: 1, ord: 'lemur', farver: ['groen', 'groen', 'groen', 'graa', 'graa'] }
   ],
   tur: 2,
-  turSlutter: Date.now() + 102000,
+  starter: 1,
+  turSlutter: Date.now() + 42000,
   offlineSlutter: null,
-  resultat: null
+  resultat: null,
+  rematch: []
 };

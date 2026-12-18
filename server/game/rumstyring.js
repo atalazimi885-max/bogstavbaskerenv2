@@ -39,8 +39,10 @@ function opretRum(navn, socketId) {
     spillere: [lavSpiller(navn, 1, socketId)],
     gaet: [],
     tur: 1,
+    starter: 1,              // hvem der gætter først (skifter ved rematch)
     turSlutter: null,
     resultat: null,
+    rematch: [],             // de spillere, der har trykket REMATCH
     tomSiden: null
   };
   alleRum[rum.rumkode] = rum;
@@ -54,28 +56,46 @@ function findRum(rumkode) {
   return null;
 }
 
+// Er to navne ens? Store og små bogstaver er ligegyldige ("Oliver" = "oliver")
+function sammeNavn(navn1, navn2) {
+  return navn1.toLowerCase() === navn2.toLowerCase();
+}
+
+// En spiller kommer tilbage på sin gamle plads
+function genforbind(rum, spiller, socketId) {
+  spiller.socketId = socketId;
+  spilregler.markerOnline(rum, spiller);
+  return { rum: rum, nummer: spiller.nummer };
+}
+
 // Joiner et rum. Giver { rum, nummer } eller { fejl }.
 function joinRum(rumkode, navn, socketId) {
   const rum = findRum(rumkode);
   if (rum === null) {
     return { fejl: 'RUMMET FINDES IKKE' };
   }
+  const rummetErFuldt = rum.spillere.length === 2;
 
-  // kommer en spiller tilbage efter at have været væk? (samme navn)
+  // 1. kommer en spiller tilbage med samme navn?
   for (let i = 0; i < rum.spillere.length; i++) {
     const spiller = rum.spillere[i];
-    const rummetErFuldt = rum.spillere.length === 2;
-    if (spiller.navn === navn && (rummetErFuldt || !spiller.online)) {
-      spiller.socketId = socketId;
-      spilregler.markerOnline(rum, spiller);
-      return { rum: rum, nummer: spiller.nummer };
+    if (sammeNavn(spiller.navn, navn) && (rummetErFuldt || !spiller.online)) {
+      return genforbind(rum, spiller, socketId);
     }
   }
 
-  if (rum.spillere.length >= 2) {
+  // 2. rummet er fuldt, men en spiller er offline: så får man den plads
+  if (rummetErFuldt) {
+    for (let i = 0; i < rum.spillere.length; i++) {
+      const spiller = rum.spillere[i];
+      if (!spiller.online) {
+        return genforbind(rum, spiller, socketId);
+      }
+    }
     return { fejl: 'RUMMET ER FULDT' };
   }
-  if (rum.spillere[0].navn === navn) {
+
+  if (sammeNavn(rum.spillere[0].navn, navn)) {
     return { fejl: 'NAVNET ER TAGET' };
   }
 
@@ -119,9 +139,11 @@ function lavStatus(rum) {
     antalBogstaver: antalBogstaver,
     gaet: rum.gaet,
     tur: rum.tur,
+    starter: rum.starter,
     turSlutter: rum.turSlutter,
     offlineSlutter: spilregler.foersteOfflineSlutter(rum),
-    resultat: rum.resultat      // ordet er kun med, når spillet er slut
+    resultat: rum.resultat,     // ordet er kun med, når spillet er slut
+    rematch: rum.rematch
   };
 }
 

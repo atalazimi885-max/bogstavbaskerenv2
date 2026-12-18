@@ -18,11 +18,14 @@ function laesOrd(filnavn) {
   return ord;
 }
 
-// kun svar-ord på 7-10 bogstaver
+// alle ord i spillet har 5 bogstaver
+const ORD_LAENGDE = 5;
+
+// kun svar-ord med den rigtige længde
 const svarOrd = [];
 const alleSvar = laesOrd('answers.txt');
 for (let i = 0; i < alleSvar.length; i++) {
-  if (alleSvar[i].length >= 7 && alleSvar[i].length <= 10) {
+  if (alleSvar[i].length === ORD_LAENGDE) {
     svarOrd.push(alleSvar[i]);
   }
 }

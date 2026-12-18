@@ -4,7 +4,7 @@
 import { tegnOrd, tegnMiniBraet } from './braetvisning.js';
 
 const MAKS_GAET = 8;
-const TUR_TID = 2 * 60 * 1000;
+const TUR_TID = 60 * 1000;
 const OFFLINE_TID = 30 * 1000;
 
 // Laver ms om til "01:42"
@@ -135,7 +135,7 @@ function tegnPanel(panel, spiller, status, mitNummer) {
     timer.hidden = false;
     timer.dataset.slut = status.turSlutter;
     timer.dataset.total = TUR_TID;
-    timer.querySelector('.timer-tekst').textContent = 'TID TIL AT GÆTTE (2 MIN)';
+    timer.querySelector('.timer-tekst').textContent = 'TID TIL AT GÆTTE (1 MIN)';
   } else {
     tekst.textContent = 'VENTER...';
   }
@@ -245,8 +245,41 @@ function tegnSejrPanel(panel, spiller, status) {
   panel.querySelector('.panel-navn').textContent = spiller.navn;
 }
 
-// Viser sejrsskærmen
-export function visSejr(app, status, naarNytRum, naarForlad) {
+// Sætter tekst på rematch-knappen ud fra, hvem der har trykket
+function opsaetRematch(knap, info, status, mitNummer) {
+  let modstanderNummer = 1;
+  if (mitNummer === 1) {
+    modstanderNummer = 2;
+  }
+  const modstander = findSpiller(status, modstanderNummer);
+  const jegVil = status.rematch.includes(mitNummer);
+  const modstanderVil = status.rematch.includes(modstanderNummer);
+
+  if (modstander === null || !modstander.online) {
+    knap.textContent = 'MODSTANDEREN ER GÅET';
+    knap.disabled = true;
+  } else if (jegVil) {
+    knap.textContent = 'VENTER PÅ MODSTANDER...';
+    knap.disabled = true;
+  } else if (modstanderVil) {
+    info.textContent = 'MODSTANDEREN VIL HAVE REMATCH!';
+  }
+}
+
+// Sætter en krone oven på vinderens boks. falder = true: den falder ned fra toppen.
+function saetKrone(panel, falder) {
+  const krone = document.createElement('img');
+  krone.src = 'img/ikon-krone.svg';
+  krone.alt = '';
+  krone.className = 'krone';
+  if (falder) {
+    krone.classList.add('falder');
+  }
+  panel.appendChild(krone);
+}
+
+// Viser sejrsskærmen. foersteGang = true: kronen falder ned (ellers står den bare)
+export function visSejr(app, status, mitNummer, naarRematch, naarForlad, foersteGang) {
   app.innerHTML = `
     <main class="sejr">
       <div class="top-linje pixel">
@@ -269,8 +302,9 @@ export function visSejr(app, status, naarNytRum, naarForlad) {
         <section id="sejr-panel2" class="spillerpanel spiller2 sejr-panel"></section>
       </div>
 
+      <p id="rematch-info" class="undertitel rematch-info"></p>
       <div class="sejr-knapper">
-        <button id="nyt-rum-knap" class="knap knap-gul" type="button">LAV NYT RUM</button>
+        <button id="rematch-knap" class="knap knap-gul" type="button">REMATCH</button>
         <button id="forlad-knap" class="knap knap-cyan" type="button">FORLAD RUM</button>
       </div>
     </main>
@@ -298,6 +332,13 @@ export function visSejr(app, status, naarNytRum, naarForlad) {
     }
   }
 
-  document.getElementById('nyt-rum-knap').addEventListener('click', naarNytRum);
+  // kronen på vinderens boks
+  if (vinder !== 'uafgjort') {
+    saetKrone(document.getElementById('sejr-panel' + vinder), foersteGang);
+  }
+
+  const rematchKnap = document.getElementById('rematch-knap');
+  opsaetRematch(rematchKnap, document.getElementById('rematch-info'), status, mitNummer);
+  rematchKnap.addEventListener('click', naarRematch);
   document.getElementById('forlad-knap').addEventListener('click', naarForlad);
 }

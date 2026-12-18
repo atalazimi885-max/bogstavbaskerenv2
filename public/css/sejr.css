@@ -47,11 +47,46 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 28px;
-  margin-top: 36px;
+  margin-top: 70px;     /* plads til kronen */
 }
 
 .sejr-midte .sejr-panel {
+  position: relative;   /* så kronen kan sidde oven på boksen */
   opacity: 1;
+}
+
+/* ---------- Kronen på vinderens boks ---------- */
+.krone {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  width: 66px;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+}
+
+/* kronen falder ned fra toppen og hopper lidt, når den lander */
+.krone.falder {
+  animation: kroneFalder 1.2s ease-in 0.3s both;
+}
+
+@keyframes kroneFalder {
+  0% {
+    transform: translate(-50%, -500px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  65% {
+    transform: translate(-50%, 0);
+  }
+  80% {
+    transform: translate(-50%, -16px);
+  }
+  100% {
+    transform: translate(-50%, 0);
+  }
 }
 
 .sejr-midte #sejr-panel1 {
@@ -77,12 +112,19 @@
   border-width: 0;
 }
 
+/* "Modstanderen vil have rematch!" */
+.rematch-info {
+  min-height: 32px;
+  margin-top: 32px;
+  color: var(--pink);
+}
+
 /* Knapper */
 .sejr-knapper {
   display: flex;
   justify-content: center;
   gap: 24px;
-  margin-top: 40px;
+  margin-top: 8px;
 }
 
 .sejr-knapper .knap {

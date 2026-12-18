@@ -1,0 +1,106 @@
+/* figurer.css: de små figurer, der løber rundt i baggrunden */
+
+/* Laget bag alt indhold. Man kan klikke igennem det. */
+.figurer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.figur {
+  position: absolute;
+  left: 0;
+  width: 36px;
+  opacity: 0.45;
+  animation-name: loebHoejre;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+/* løber mod venstre: spejlvendt, så den kigger den rigtige vej */
+.figur.vendt {
+  animation-name: loebVenstre;
+}
+
+.figur svg {
+  display: block;
+  width: 100%;
+  animation: hop 0.36s steps(1) infinite;
+}
+
+/* farver fra :root */
+.figur.groen {
+  color: var(--groen);
+}
+
+.figur.gul {
+  color: var(--gul);
+}
+
+.figur.graa {
+  color: var(--graa);
+}
+
+.figur.cyan {
+  color: var(--cyan);
+}
+
+.figur.pink {
+  color: var(--pink);
+}
+
+/* benene skiftes til at blive vist, så den går */
+.figur .ben-a {
+  animation: skridt 0.36s steps(1) infinite;
+}
+
+.figur .ben-b {
+  animation: skridt 0.36s steps(1) infinite;
+  animation-delay: -0.18s;
+}
+
+@keyframes skridt {
+  0% {
+    visibility: visible;
+  }
+  50% {
+    visibility: hidden;
+  }
+}
+
+/* små hop op og ned */
+@keyframes hop {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes loebHoejre {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(calc(100vw + 60px));
+  }
+}
+
+@keyframes loebVenstre {
+  from {
+    transform: translateX(calc(100vw + 60px)) scaleX(-1);
+  }
+  to {
+    transform: translateX(-60px) scaleX(-1);
+  }
+}
+
+/* har man slået animationer fra i computeren, så vis ingen figurer */
+@media (prefers-reduced-motion: reduce) {
+  .figurer {
+    display: none;
+  }
+}

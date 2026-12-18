@@ -6,6 +6,7 @@ import { visLobby, visRumkode, visLobbyFejl } from '../view/lobbyvisning.js';
 import { tegnBraet } from '../view/braetvisning.js';
 import { tegnTastatur } from '../view/tastaturvisning.js';
 import { visSpilskaerm, tegnStatus, opdaterTimere, visBesked, visSejr } from '../view/statusvisning.js';
+import { spilTastLyd, spilSletLyd, spilKlikLyd, spilSejrMelodi, spilTabMelodi } from '../musik.js';
 
 let appElement = null;
 let skaerm = '';          // 'lobby', 'spil' eller 'sejr'
@@ -92,9 +93,21 @@ function tegnBraetIgen() {
   tegnBraet(document.getElementById('braet'), model.hentStatus(), model.hentSkrevet(), model.hentMitNummer());
 }
 
+// Sejrsskærmen tegnes igen, når nogen trykker REMATCH.
+// Melodien og den faldende krone kommer kun første gang.
 function visSejrSkaerm() {
+  const foersteGang = skaerm !== 'sejr';
   skaerm = 'sejr';
-  visSejr(appElement, model.hentStatus(), lavNytRum, forladRum);
+  const status = model.hentStatus();
+  visSejr(appElement, status, model.hentMitNummer(), rematch, forladRum, foersteGang);
+
+  if (foersteGang) {
+    if (status.resultat.vinder === model.hentMitNummer()) {
+      spilSejrMelodi();
+    } else {
+      spilTabMelodi();   // tabt eller uafgjort
+    }
+  }
 }
 
 // ---------- Det spilleren gør i lobbyen og på sejrsskærmen ----------
@@ -109,13 +122,13 @@ function joinRum(navn, rumkode) {
   server.sendJoinRum(navn, rumkode);
 }
 
-function lavNytRum() {
-  mitRumkode = null;
-  visLobbySkaerm();
-  server.sendOpretRum(mitNavn);
+// Serveren starter et nyt spil i samme rum, når begge har trykket
+function rematch() {
+  server.sendRematch();
 }
 
 function forladRum() {
+  server.sendForladRum();
   mitRumkode = null;
   model.gemStatus(null);
   sletGemtRum();
@@ -206,12 +219,15 @@ function tast(vaerdi) {
     return;
   }
   if (vaerdi === 'ENTER') {
+    spilKlikLyd();
     sendGaet();
     return;
   }
   if (vaerdi === 'SLET') {
+    spilSletLyd();
     model.fjernBogstav();
   } else {
+    spilTastLyd();
     model.tilfoejBogstav(vaerdi);
   }
   tegnBraetIgen();

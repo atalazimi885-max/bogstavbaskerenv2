@@ -9,6 +9,7 @@
 @import url('tastatur.css');
 @import url('status.css');
 @import url('sejr.css');
+@import url('figurer.css');
 
 /* Farver og fonte: kun her */
 :root {
@@ -63,6 +64,12 @@ body::after {
 button,
 input {
   font: inherit;
+}
+
+/* indholdet ligger over figurerne i baggrunden */
+#app {
+  position: relative;
+  z-index: 1;
 }
 
 /* hidden skal altid skjule, også hvis en klasse sætter display */
@@ -153,6 +160,14 @@ input {
   filter: brightness(1.2);
 }
 
+/* Knap, man ikke kan trykke på lige nu */
+.knap:disabled {
+  opacity: 0.5;
+  cursor: default;
+  filter: none;
+  transform: none;
+}
+
 /* Trykket ned: knappen rykker ned over sin skygge */
 .knap:active {
   transform: translateY(4px);
@@ -182,6 +197,14 @@ input {
   min-height: 0;
   padding: 6px 10px;
   font-size: 8px;
+}
+
+/* Musik-knappen nederst til højre på alle skærme */
+.musik-knap {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
 }
 
 /* 1UP / 2UP øverst i hjørnerne */

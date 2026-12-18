@@ -2,18 +2,45 @@
 // Serveren er dommer: kun denne fil ændrer selve spillet.
 const ordliste = require('./ordliste');
 
-const TUR_TID = 2 * 60 * 1000;   // 2 minutter pr. tur
+const TUR_TID = 60 * 1000;       // 1 minut pr. tur
 const OFFLINE_TID = 30 * 1000;   // 30 sekunder til at komme tilbage
 const MAKS_GAET = 8;             // 8 gæt i alt (4 hver)
 
-// Starter spillet, når spiller 2 er kommet ind
+// Starter spillet, når spiller 2 er kommet ind (eller ved rematch).
+// rum.starter bestemmer, hvem der gætter først.
 function startSpil(rum) {
   rum.hemmeligtOrd = ordliste.vaelgOrd();
   rum.status = 'spiller';
   rum.gaet = [];
-  rum.tur = 1;
+  rum.tur = rum.starter;
   rum.turSlutter = Date.now() + TUR_TID;
   rum.resultat = null;
+  rum.rematch = [];
+}
+
+// En spiller vil have rematch. Når begge vil, starter et nyt spil i samme rum.
+// Giver en fejlbesked, eller null hvis det gik.
+function oenskRematch(rum, spillerNummer) {
+  if (rum.status !== 'slut') {
+    return 'SPILLET ER IKKE SLUT';
+  }
+  if (spillerNummer !== 1 && spillerNummer !== 2) {
+    return 'DU ER IKKE MED I SPILLET';
+  }
+  if (!rum.rematch.includes(spillerNummer)) {
+    rum.rematch.push(spillerNummer);
+  }
+
+  // begge vil: den anden spiller starter denne gang
+  if (rum.rematch.length === 2) {
+    if (rum.starter === 1) {
+      rum.starter = 2;
+    } else {
+      rum.starter = 1;
+    }
+    startSpil(rum);
+  }
+  return null;
 }
 
 // Giver farverne for et gæt: "groen", "gul" eller "graa" pr. bogstav
@@ -170,6 +197,7 @@ function tjekTider(rum, nu) {
 
 module.exports = {
   startSpil,
+  oenskRematch,
   beregnFarver,
   udfoerGaet,
   markerOffline,

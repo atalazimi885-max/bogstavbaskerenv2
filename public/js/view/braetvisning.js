@@ -3,12 +3,15 @@
 
 const MAKS_GAET = 8;
 
-// Hvem ejer række nummer i? Spiller 1 starter, så 0, 2, 4, 6 er spiller 1
-function hvemsRaekke(i) {
+// Hvem ejer række nummer i? Den, der starter, har række 0, 2, 4 og 6
+function hvemsRaekke(i, starter) {
   if (i % 2 === 0) {
-    return 1;
+    return starter;
   }
-  return 2;
+  if (starter === 1) {
+    return 2;
+  }
+  return 1;
 }
 
 // Laver ét felt med et bogstav og en klasse (groen, gul, graa, tom eller skriver)
@@ -26,16 +29,22 @@ function lavMarkoer(nummer) {
   return markoer;
 }
 
-// Tegner hele brættet.
+// Tegner brættet: én række pr. gæt + én ny række at skrive i.
 // skrevet = det jeg er ved at skrive. Det vises kun, når det er min tur.
 export function tegnBraet(element, status, skrevet, mitNummer) {
   element.innerHTML = '';
   const minTur = status.status === 'spiller' && status.tur === mitNummer;
 
-  for (let i = 0; i < MAKS_GAET; i++) {
+  // de gæt, der er sendt, og så én tom række, mens spillet er i gang (højst 8)
+  let antalRaekker = status.gaet.length;
+  if (status.status === 'spiller' && antalRaekker < MAKS_GAET) {
+    antalRaekker = antalRaekker + 1;
+  }
+
+  for (let i = 0; i < antalRaekker; i++) {
     const raekke = document.createElement('div');
     raekke.className = 'raekke';
-    raekke.appendChild(lavMarkoer(hvemsRaekke(i)));
+    raekke.appendChild(lavMarkoer(hvemsRaekke(i, status.starter)));
 
     for (let j = 0; j < status.antalBogstaver; j++) {
       let felt;
